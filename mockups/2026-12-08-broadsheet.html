@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The von Gunten Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe9dc; --ink:#1b1915; --mid:#5f5a4f; --hair:#bdb5a3; --red:#a3241b; --green:#2f6b3a;
+  --disp:"Libre Caslon Display", Georgia, serif; --text:"Libre Caslon Text", Georgia, serif; --cond:"Archivo Narrow", "Arial Narrow", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+.paper{width:min(1240px,100% - 32px);margin:0 auto;padding-bottom:40px}
+a{color:inherit}
+.cond{font-family:var(--cond)}
+
+/* masthead */
+.ears{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:16px 0 8px;font:600 12px/1.3 var(--cond);text-transform:uppercase;letter-spacing:.06em}
+.ear{border:1px solid var(--ink);padding:6px 10px;max-width:220px}
+.mast{text-align:center;font:400 clamp(44px,9vw,120px)/.95 var(--disp);letter-spacing:-.01em;margin:0;padding:6px 0 10px}
+.dateline{display:flex;justify-content:space-between;gap:1rem;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:7px 0;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.08em}
+.sections{display:flex;justify-content:center;flex-wrap:wrap;gap:0;border-bottom:3px double var(--ink)}
+.sections a{font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;padding:9px 18px;border-right:1px solid var(--hair)}
+.sections a:last-child{border-right:0}
+.sections a:hover{background:var(--ink);color:var(--paper)}
+
+/* front page grid */
+.front{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:0;margin-top:18px}
+.col{padding:0 18px;border-right:1px solid var(--hair)}
+.col:first-child{padding-left:0}
+.col:last-child{border-right:0;padding-right:0}
+.kicker{font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin:0 0 6px}
+.lead h1{font:400 clamp(34px,4.6vw,62px)/1.02 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+.deck{font:italic 400 20px/1.35 var(--text);color:var(--mid);margin:0 0 14px}
+.byline{font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;margin-bottom:14px}
+.lead figure{margin:0 0 14px}
+.lead figure img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(.85) sepia(.15) contrast(1.05)}
+figcaption{font:400 12.5px/1.4 var(--cond);color:var(--mid);padding-top:6px}
+.body2{columns:2 240px;column-gap:26px;column-rule:1px solid var(--hair);text-align:justify;hyphens:auto}
+.body2 p{margin:0 0 .8em}
+.body2 p:first-child::first-letter{float:left;font:400 64px/.82 var(--disp);margin:4px 8px 0 0}
+h3{font:400 24px/1.1 var(--disp);margin:0 0 8px}
+.brief{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--hair)}
+.brief p{margin:0;font-size:14.5px}
+.brief:last-child{border-bottom:0}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+
+/* markets table */
+.markets{border-top:2px solid var(--ink);padding-top:8px}
+.markets h4{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px}
+.markets table{width:100%;border-collapse:collapse;font:500 13.5px var(--cond);font-variant-numeric:tabular-nums}
+.markets td{padding:5px 0;border-bottom:1px dotted var(--hair)}
+.markets td:last-child{text-align:right;font-weight:700}
+.up{color:var(--green)} .dn{color:var(--red)}
+.weather{margin-top:18px;border:1px solid var(--ink);padding:10px 12px;font:500 13px/1.45 var(--cond)}
+.weather b{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+
+/* inside section */
+.inside{margin-top:34px;border-top:3px double var(--ink);padding-top:10px}
+.inside-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.inside-head h2{font:400 34px/1 var(--disp);margin:0}
+.inside-head span{font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.1em;color:var(--mid)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr)}
+.story{padding:0 18px;border-right:1px solid var(--hair)}
+.story:first-child{padding-left:0}.story:last-child{border-right:0;padding-right:0}
+.story h3{font-size:26px}
+.story p{font-size:15px;margin:0 0 .7em}
+.story .result{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.06em;border-top:1px solid var(--ink);padding-top:6px;margin-top:10px}
+.story figure{margin:0 0 10px}
+.story figure img{width:100%;border:1px solid var(--hair)}
+
+.classified{margin-top:30px;border:2px solid var(--ink);padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.classified b{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.12em}
+.classified p{margin:0;font-size:15px}
+.classified a{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:9px 14px;text-decoration:none;white-space:nowrap}
+
+@media (max-width:900px){
+  .ears .ear{display:none}
+  .ears{justify-content:center}
+  .front{grid-template-columns:1fr}
+  .col{padding:0;border-right:0;border-bottom:1px solid var(--hair);padding-bottom:18px;margin-bottom:18px}
+  .lead{order:-1}
+  .stories{grid-template-columns:1fr}
+  .story{padding:0 0 18px;border-right:0;border-bottom:1px solid var(--hair);margin-bottom:18px}
+  .classified{grid-template-columns:1fr}
+  .dateline span:nth-child(3){display:none}
+  .sections a{padding:8px 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="ears">
+    <div class="ear">Plain English about market data, since 2017.</div>
+    <span>Late edition</span>
+    <div class="ear">Today: inbound leads up 180%. Details, A1.</div>
+  </div>
+  <h1 class="mast">The von Gunten Ledger</h1>
+  <div class="dateline"><span>Vol. IX · No. 2026</span><span>New Hampshire · December 2026</span><span>Price: one coffee chat</span></div>
+  <nav class="sections"><a href="#">Front page</a><a href="#">Business</a><a href="#">Careers</a><a href="#">Graphics</a><a href="#">Local</a><a href="#">Classifieds</a></nav>
+
+  <div class="front">
+    <aside class="col">
+      <div class="brief">
+        <p class="kicker">Promotion</p>
+        <h3>Promoted to senior manager at TMX</h3>
+        <p>Now leads product marketing and a team of three covering house accounts worth 15% of TMX Datalinx revenue.</p>
+      </div>
+      <div class="brief">
+        <p class="kicker">Media</p>
+        <h3>46 media appearances in one year</h3>
+        <p>Research reports co-written with the Head of Research kept earnings and corporate-actions data in the news through 2025.</p>
+      </div>
+      <div class="brief">
+        <p class="kicker">Local</p>
+        <h3>Six chickens report no complaints</h3>
+        <p>Flock management remains stable. Zoe and Ivy, the two dogs, have declined to comment.</p>
+      </div>
+    </aside>
+
+    <article class="col lead">
+      <p class="kicker">Front page · Product marketing</p>
+      <h1>Marketer makes market data make sense, and the leads follow</h1>
+      <p class="deck">Nine years after starting in agency paid social, Devin von Gunten runs product marketing for the data business behind the Toronto and Montreal stock exchanges.</p>
+      <div class="byline">By the Ledger staff · New Hampshire</div>
+      <figure>
+        <img src="../site/assets/img/hikephoto.webp" alt="Devin von Gunten with one of his dogs on a granite summit above the ocean">
+        <figcaption>The subject on a summit with one of two dogs. The chickens stayed home.</figcaption>
+      </figure>
+      <div class="body2">
+        <p>Institutional data is hard to sell. Hedge funds, asset managers and exchanges don't buy on feature lists, and most data products are described with exactly that. Von Gunten's job at TMX Datalinx is to fix the description.</p>
+        <p>When he repositioned the company's core products around what buyers get out of them (faster integration, a better fit with how trading desks already work), inbound leads rose 180% in a year. A product launch he led produced more than 20 qualified enterprise opportunities in its first quarter.</p>
+        <p>He came to TMX through Wall Street Horizon, where he was an early marketing hire and built the company's first content and SEO program. Organic traffic grew 200–300% a year for four years. TMX Group acquired the company in November 2022.</p>
+        <p>Outside work he hikes, snowboards, travels, and keeps a flock of six chickens in New Hampshire.</p>
+      </div>
+    </article>
+
+    <aside class="col">
+      <div class="portrait"><img src="../site/assets/img/headshot.webp" alt="Portrait of Devin von Gunten"></div>
+      <figcaption>Devin von Gunten, Sr. Manager, Commercial PMM &amp; Scaled Growth.</figcaption>
+      <div class="markets" style="margin-top:16px">
+        <h4>Career markets</h4>
+        <table>
+          <tr><td>Inbound leads</td><td class="up">▲ 180%</td></tr>
+          <tr><td>Organic traffic</td><td class="up">▲ 200–300%</td></tr>
+          <tr><td>Leads per panel</td><td>150+</td></tr>
+          <tr><td>Launch opps, Q1</td><td>20+</td></tr>
+          <tr><td>Research reports</td><td>80+</td></tr>
+          <tr><td>Qualified opps</td><td class="up">▲ 25%</td></tr>
+          <tr><td>Onboarding time</td><td class="dn">▼ 30%</td></tr>
+        </table>
+      </div>
+      <div class="weather"><b>Forecast</b>Snow likely in the White Mountains. Snowboarding conditions: favourable.</div>
+    </aside>
+  </div>
+
+  <section class="inside">
+    <div class="inside-head"><h2>Business</h2><span>Section B · Selected work</span></div>
+    <div class="stories">
+      <article class="story">
+        <p class="kicker">Positioning</p>
+        <h3>Out with the spec sheet</h3>
+        <p>TMX Datalinx's core data products were sold on specifications. Von Gunten rebuilt the messaging and the buyer journeys around outcomes: how fast a client can integrate the data and where it fits in their workflow.</p>
+        <p class="result">Result: inbound leads ▲ 180% YoY</p>
+      </article>
+      <article class="story">
+        <p class="kicker">Content</p>
+        <h3>A research desk, built from zero</h3>
+        <figure><img src="../site/assets/work/where-are-they-now-q2-2023-t.webp" alt="Infographic: Where are they now, Q2 2023"></figure>
+        <p>At Wall Street Horizon he started the company's first content program, turning proprietary event data into reports and graphics like the one above.</p>
+        <p class="result">Result: organic traffic ▲ 200–300% a year</p>
+      </article>
+      <article class="story">
+        <p class="kicker">Sales</p>
+        <h3>From message to hand-off, in one system</h3>
+        <p>His Scaled Growth model links campaign messaging, trigger-based account outreach and AI SDR tools (SalesLoft, Piper AI) so leads don't go cold between marketing and sales.</p>
+        <p class="result">Covers house accounts worth 15% of revenue</p>
+      </article>
+    </div>
+
+    <div class="classified">
+      <b>Classifieds</b>
+      <p>Product marketing leader, capital markets data. Nine years' experience. References available. Inquire by email.</p>
+      <a href="mailto:devongunten@gmail.com">Reply to ad</a>
+    </div>
+  </section>
+</div>
+</body>
+</html>
